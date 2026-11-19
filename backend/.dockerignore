@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db
+*.db-shm
+*.db-wal
+.pytest_cache/
+tests/
+server.log
+join.json
+token.txt
