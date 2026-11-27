@@ -121,14 +121,14 @@ export default function LiveQueues() {
             <ArrowRight className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-700/70">Next to be called</p>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-brand-700/70">Next to be called</p>
             <p className="mt-0.5 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[18px] font-semibold text-brand-900">{state.next_ticket.number}</span>
               <span className="text-[12px] text-brand-900/70">{state.next_ticket.service}</span>
               <PriorityBadge priority={state.next_ticket.priority} />
             </p>
           </div>
-          <div className="text-right text-[11px] text-brand-900/60">
+          <div className="text-right text-[12px] text-brand-900/60">
             <p>Waiting {minutesLabel(state.next_ticket.wait_minutes)}</p>
             {state.next_ticket.customer_name ? <p className="font-medium text-brand-900/80">{state.next_ticket.customer_name}</p> : null}
           </div>
@@ -144,7 +144,7 @@ export default function LiveQueues() {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-[13px] font-semibold text-slate-800">Counters</h3>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[12px] text-slate-400">
             {state ? `${state.counters.filter((counter) => counter.is_open).length} open of ${state.counters.length}` : ""}
           </span>
         </div>
@@ -169,7 +169,7 @@ export default function LiveQueues() {
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="text-[13px] font-semibold text-slate-900">{counter.name}</p>
-                          <p className="mt-0.5 text-[10.5px] text-slate-400">
+                          <p className="mt-0.5 text-[12px] text-slate-400">
                             {counter.services.length} service{counter.services.length === 1 ? "" : "s"}
                           </p>
                         </div>
@@ -179,7 +179,7 @@ export default function LiveQueues() {
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {counter.services.map((service) => (
-                          <span key={service.id} className="rounded-md bg-slate-50 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-500 ring-1 ring-line">
+                          <span key={service.id} className="rounded-md bg-slate-50 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 ring-1 ring-line">
                             {service.name}
                           </span>
                         ))}
@@ -191,14 +191,14 @@ export default function LiveQueues() {
                               <span className="font-mono text-[18px] font-semibold text-slate-900">{current.number}</span>
                               <StatusBadge status={current.status} />
                             </div>
-                            <p className="mt-1 truncate text-[10.5px] text-slate-500">
+                            <p className="mt-1 truncate text-[12px] text-slate-500">
                               {current.service}
                               {current.customer_name ? ` · ${current.customer_name}` : ""}
                             </p>
                           </>
                         ) : (
                           <div className="py-1.5 text-center">
-                            <p className="text-[11px] font-medium text-slate-400">{counter.is_open ? "Idle — ready for next" : "Counter closed"}</p>
+                            <p className="text-[12px] font-medium text-slate-400">{counter.is_open ? "Idle — ready for next" : "Counter closed"}</p>
                           </div>
                         )}
                       </div>
@@ -261,9 +261,9 @@ export default function LiveQueues() {
             <TBody>
               {waiting.map((ticket, index) => (
                 <Tr key={ticket.id}>
-                  <Td className="w-10 text-[11px] text-slate-400 tabular">{index + 1}</Td>
+                  <Td className="w-10 text-[12px] text-slate-400 tabular">{index + 1}</Td>
                   <Td>
-                    <span className="inline-flex rounded-lg bg-slate-900 px-2 py-1 font-mono text-[11px] font-semibold text-white">
+                    <span className="inline-flex rounded-lg bg-slate-900 px-2 py-1 font-mono text-[12px] font-semibold text-white">
                       {ticket.number}
                     </span>
                   </Td>
@@ -302,7 +302,7 @@ function SummaryTile({
     <Card className="flex items-center gap-3 p-4">
       <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", tones[tone])}>{icon}</span>
       <div>
-        <p className="text-[10.5px] font-medium text-slate-500">{label}</p>
+        <p className="text-[12px] font-medium text-slate-500">{label}</p>
         <p className="text-[18px] font-semibold leading-tight text-ink-900 tabular">{value}</p>
       </div>
     </Card>

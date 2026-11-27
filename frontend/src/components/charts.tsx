@@ -17,20 +17,21 @@ import {
 import type { HourPoint, ServiceStat } from "@/lib/types";
 import { minutesLabel } from "@/lib/utils";
 
-export const CHART_COLORS = ["#3b6dfb", "#10b981", "#8b5cf6", "#f59e0b", "#ec4899", "#06b6d4", "#64748b"];
+export const CHART_COLORS = ["#33547a", "#ea5a38", "#2b8f5f", "#755494", "#bc851f", "#3c7694", "#8f8a79"];
 
 const axisProps = {
-  tick: { fontSize: 10, fill: "#94a3b8" },
+  tick: { fontSize: 11, fill: "#7b7666" },
   axisLine: false,
   tickLine: false,
 };
 
 const tooltipStyle = {
   borderRadius: 12,
-  border: "1px solid #e7ebf4",
-  boxShadow: "0 12px 32px -18px rgba(16,24,40,0.22)",
-  fontSize: 11,
-  color: "#0f172a",
+  border: "1px solid #e8e1d0",
+  boxShadow: "0 12px 32px -18px rgba(31,27,16,0.18)",
+  fontSize: 12,
+  color: "#14203a",
+  backgroundColor: "#fffdf7",
 };
 
 export function HourlyChart({ data, height = 230 }: { data: HourPoint[]; height?: number }) {
@@ -43,20 +44,20 @@ export function HourlyChart({ data, height = 230 }: { data: HourPoint[]; height?
       <AreaChart data={points} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
         <defs>
           <linearGradient id="tokensFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3b6dfb" stopOpacity={0.22} />
-            <stop offset="100%" stopColor="#3b6dfb" stopOpacity={0.01} />
+            <stop offset="0%" stopColor="#33547a" stopOpacity={0.22} />
+            <stop offset="100%" stopColor="#33547a" stopOpacity={0.01} />
           </linearGradient>
           <linearGradient id="servedFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#10b981" stopOpacity={0.18} />
-            <stop offset="100%" stopColor="#10b981" stopOpacity={0.01} />
+            <stop offset="0%" stopColor="#2b8f5f" stopOpacity={0.18} />
+            <stop offset="100%" stopColor="#2b8f5f" stopOpacity={0.01} />
           </linearGradient>
         </defs>
-        <CartesianGrid stroke="#eef1f7" vertical={false} />
+        <CartesianGrid stroke="#efe9db" vertical={false} />
         <XAxis dataKey="label" {...axisProps} interval={2} />
         <YAxis {...axisProps} allowDecimals={false} width={42} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Area type="monotone" dataKey="tokens" name="Issued" stroke="#3b6dfb" strokeWidth={2} fill="url(#tokensFill)" />
-        <Area type="monotone" dataKey="served" name="Served" stroke="#10b981" strokeWidth={2} fill="url(#servedFill)" />
+        <Area type="monotone" dataKey="tokens" name="Issued" stroke="#33547a" strokeWidth={2} fill="url(#tokensFill)" />
+        <Area type="monotone" dataKey="served" name="Served" stroke="#2b8f5f" strokeWidth={2} fill="url(#servedFill)" />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -76,12 +77,12 @@ export function TrendChart({
   return (
     <ResponsiveContainer width="100%" height={height}>
       <LineChart data={points} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-        <CartesianGrid stroke="#eef1f7" vertical={false} />
+        <CartesianGrid stroke="#efe9db" vertical={false} />
         <XAxis dataKey="label" {...axisProps} interval="preserveStartEnd" minTickGap={24} />
         <YAxis {...axisProps} allowDecimals={false} width={42} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Line type="monotone" dataKey="tokens" name="Tickets" stroke="#3b6dfb" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
-        <Line type="monotone" dataKey="served" name="Served" stroke="#10b981" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
+        <Line type="monotone" dataKey="tokens" name="Tickets" stroke="#33547a" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
+        <Line type="monotone" dataKey="served" name="Served" stroke="#2b8f5f" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -122,12 +123,12 @@ export function ServiceDonut({
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-2xl font-semibold tracking-tight text-ink-900 tabular">{total}</span>
-          <span className="text-[10px] text-slate-400">tickets</span>
+          <span className="text-[11.5px] text-slate-400">tickets</span>
         </div>
       </div>
       <div className="w-full flex-1 space-y-1.5">
         {data.map((entry, index) => (
-          <div key={entry.service} className="flex items-center gap-2 text-[11.5px]">
+          <div key={entry.service} className="flex items-center gap-2 text-[12.5px]">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: CHART_COLORS[index % CHART_COLORS.length] }} />
             <span className="min-w-0 flex-1 truncate text-slate-600">{entry.service}</span>
             <span className="font-semibold text-slate-800 tabular">{entry.count}</span>
@@ -146,11 +147,11 @@ export function WaitBarChart({ data, height = 200 }: { data: Array<{ service: st
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 0 }}>
-        <CartesianGrid stroke="#eef1f7" horizontal={false} />
+        <CartesianGrid stroke="#efe9db" horizontal={false} />
         <XAxis type="number" {...axisProps} allowDecimals={false} />
-        <YAxis type="category" dataKey="service" {...axisProps} width={92} tick={{ fontSize: 10, fill: "#64748b" }} />
+        <YAxis type="category" dataKey="service" {...axisProps} width={92} tick={{ fontSize: 10, fill: "#6f6b5c" }} />
         <Tooltip contentStyle={tooltipStyle} formatter={(value) => [minutesLabel(Number(value)), "Wait"]} />
-        <Bar dataKey="minutes" radius={[0, 6, 6, 0]} fill="#3b6dfb" barSize={18} />
+        <Bar dataKey="minutes" radius={[0, 6, 6, 0]} fill="#33547a" barSize={18} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -165,7 +166,7 @@ export function PeakHeatmap({ data }: { data: Array<{ dow: number; hour: number;
       <div className="min-w-[560px]">
         <div className="mb-1.5 flex pl-9">
           {Array.from({ length: 24 }).map((_, hour) => (
-            <span key={hour} className="w-full text-center text-[8.5px] text-slate-400">
+            <span key={hour} className="w-full text-center text-[10.5px] text-slate-400">
               {hour % 3 === 0 ? `${hour}` : ""}
             </span>
           ))}
@@ -173,7 +174,7 @@ export function PeakHeatmap({ data }: { data: Array<{ dow: number; hour: number;
         <div className="space-y-1">
           {days.map((day, dow) => (
             <div key={day} className="flex items-center gap-1.5">
-              <span className="w-7 shrink-0 text-[9.5px] font-medium text-slate-500">{day}</span>
+              <span className="w-7 shrink-0 text-[11px] font-medium text-slate-500">{day}</span>
               <div className="flex flex-1 gap-1">
                 {Array.from({ length: 24 }).map((_, hour) => {
                   const count = lookup.get(`${dow}-${hour}`) ?? 0;
@@ -184,7 +185,7 @@ export function PeakHeatmap({ data }: { data: Array<{ dow: number; hour: number;
                       title={`${day} ${String(hour).padStart(2, "0")}:00 · ${count} tickets`}
                       className="h-5 flex-1 rounded-[3px]"
                       style={{
-                        backgroundColor: count === 0 ? "#f1f4fa" : `rgba(59, 109, 251, ${0.16 + intensity * 0.84})`,
+                        backgroundColor: count === 0 ? "#f0ede3" : `rgba(51, 84, 122, ${0.16 + intensity * 0.84})`,
                       }}
                     />
                   );
@@ -193,10 +194,10 @@ export function PeakHeatmap({ data }: { data: Array<{ dow: number; hour: number;
             </div>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-end gap-1.5 text-[9px] text-slate-400">
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-slate-400">
           <span>Low</span>
           {[0.15, 0.35, 0.55, 0.75, 1].map((step) => (
-            <span key={step} className="h-2.5 w-4 rounded-[2px]" style={{ backgroundColor: `rgba(59, 109, 251, ${step})` }} />
+            <span key={step} className="h-2.5 w-4 rounded-[2px]" style={{ backgroundColor: `rgba(51, 84, 122, ${step})` }} />
           ))}
           <span>High</span>
         </div>
@@ -212,9 +213,9 @@ export function ServicePerformanceBars({ data }: { data: ServiceStat[] }) {
       {data.length === 0 ? <p className="py-6 text-center text-xs text-muted">No services configured.</p> : null}
       {data.map((service) => (
         <div key={service.id}>
-          <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
+          <div className="mb-1.5 flex items-center justify-between text-[12.5px]">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[9.5px] text-slate-500">{service.prefix}</span>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-500">{service.prefix}</span>
               {service.name}
             </span>
             <span className="text-slate-400">

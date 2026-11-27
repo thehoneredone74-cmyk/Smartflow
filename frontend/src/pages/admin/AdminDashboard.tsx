@@ -118,7 +118,7 @@ export default function AdminDashboard() {
             title="Ticket flow today"
             description="Tickets issued and served, by hour"
             action={
-              <div className="flex items-center gap-3 text-[10.5px] text-slate-500">
+              <div className="flex items-center gap-3 text-[12px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-500" /> Issued</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Served</span>
               </div>
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
             title="Live queue"
             description="Next people in line, priority first"
             action={
-              <Link to="/admin/queues" className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:text-brand-700">
+              <Link to="/admin/queues" className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-600 hover:text-brand-700">
                 Manage queue <ArrowRight className="h-3 w-3" />
               </Link>
             }
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
                 {data.live_queue.map((ticket) => (
                   <Tr key={ticket.id}>
                     <Td>
-                      <span className="inline-flex rounded-lg bg-slate-900 px-2 py-1 font-mono text-[11px] font-semibold text-white">
+                      <span className="inline-flex rounded-lg bg-slate-900 px-2 py-1 font-mono text-[12px] font-semibold text-white">
                         {ticket.number}
                       </span>
                     </Td>
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
               ) : (
                 <>
                   <div>
-                    <div className="flex items-center justify-between text-[11.5px]">
+                    <div className="flex items-center justify-between text-[12.5px]">
                       <span className="text-slate-500">Completion rate</span>
                       <span className="font-semibold text-slate-800 tabular">{data.metrics.completion_rate.toFixed(1)}%</span>
                     </div>
@@ -231,7 +231,7 @@ export default function AdminDashboard() {
             title="Recent activity"
             description="Every queue action is audited"
             action={
-              <Link to="/admin/settings" className="text-[11px] font-semibold text-brand-600 hover:text-brand-700">
+              <Link to="/admin/settings" className="text-[12px] font-semibold text-brand-600 hover:text-brand-700">
                 Audit log
               </Link>
             }
@@ -249,12 +249,12 @@ export default function AdminDashboard() {
                       <Radio className="h-3 w-3" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11.5px] font-medium text-slate-700">
+                      <p className="truncate text-[12.5px] font-medium text-slate-700">
                         {actionLabels[entry.action] ?? entry.action}
                       </p>
-                      <p className="text-[10px] text-slate-400">{entry.actor ?? "System"}</p>
+                      <p className="text-[11.5px] text-slate-400">{entry.actor ?? "System"}</p>
                     </div>
-                    <span className="shrink-0 text-[10px] text-slate-400">{timeAgo(entry.created_at)}</span>
+                    <span className="shrink-0 text-[11.5px] text-slate-400">{timeAgo(entry.created_at)}</span>
                   </div>
                 ))}
               </div>
@@ -268,7 +268,7 @@ export default function AdminDashboard() {
           <CardHeader
             title="Peak hours"
             description="Ticket volume by weekday and hour, last 28 days"
-            action={<span className="hidden items-center gap-1 text-[10px] text-slate-400 sm:inline-flex"><Clock className="h-3 w-3" /> org timezone</span>}
+            action={<span className="hidden items-center gap-1 text-[11.5px] text-slate-400 sm:inline-flex"><Clock className="h-3 w-3" /> org timezone</span>}
           />
           <CardBody className="pt-4">
             {loading ? <Skeleton className="h-40 w-full" /> : <PeakHeatmap data={data?.peak_hours ?? []} />}
@@ -282,7 +282,7 @@ export default function AdminDashboard() {
 function MiniStat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-line bg-surface/60 px-3 py-2">
-      <p className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-slate-400">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">{label}</p>
       <p className="mt-0.5 text-[15px] font-semibold text-slate-800 tabular">{value}</p>
     </div>
   );

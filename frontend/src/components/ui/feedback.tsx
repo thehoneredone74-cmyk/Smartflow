@@ -13,8 +13,8 @@ export function Skeleton({ className }: { className?: string }) {
 export function PageLoader({ label = "Loading workspace" }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink-900 shadow-float">
-        <span className="font-display text-lg italic text-white">S</span>
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 shadow-float">
+        <img src="/logo-deer-cream.png" alt="" className="h-8 w-auto" />
       </div>
       <div className="flex items-center gap-2 text-xs font-medium text-muted">
         <Spinner className="h-3.5 w-3.5" />

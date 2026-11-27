@@ -6,7 +6,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from sqlalchemy import select
 
 from ..db import SessionLocal
-from ..models import Membership, Organization, Ticket
+from ..models import Membership, Organization, Ticket, User
 from ..realtime import hub
 from ..security import ACCESS_COOKIE, decode_token
 from ..services import queue as queue_service
@@ -23,13 +23,17 @@ async def org_socket(ws: WebSocket, slug: str):
                 select(Organization).where(Organization.slug == slug.lower())
             )
         ).scalar_one_or_none()
-        if org is None:
+        if org is None or not org.is_active:
             await ws.close(code=4404, reason="Organization not found")
             return
         token = ws.cookies.get(ACCESS_COOKIE)
         user_id = decode_token(token, "access") if token else None
         if user_id is None:
             await ws.close(code=4401, reason="Authentication required")
+            return
+        user = await session.get(User, user_id)
+        if user is None or not user.is_active:
+            await ws.close(code=4401, reason="Account is inactive")
             return
         membership = (
             await session.execute(
@@ -47,8 +51,8 @@ async def org_socket(ws: WebSocket, slug: str):
         role = membership.role
 
     await hub.connect("org", str(org_id), ws)
-    await ws.send_json({"type": "connected", "channel": "org", "role": role})
     try:
+        await ws.send_json({"type": "connected", "channel": "org", "role": role})
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:
@@ -73,8 +77,8 @@ async def ticket_socket(ws: WebSocket, token: str):
         ticket_id = ticket.id
 
     await hub.connect("ticket", str(ticket_id), ws)
-    await ws.send_json({"type": "ticket.updated", "ticket": snapshot})
     try:
+        await ws.send_json({"type": "ticket.updated", "ticket": snapshot})
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:
@@ -92,7 +96,7 @@ async def display_socket(ws: WebSocket, slug: str):
                 select(Organization).where(Organization.slug == slug.lower())
             )
         ).scalar_one_or_none()
-        if org is None:
+        if org is None or not org.is_active:
             await ws.close(code=4404, reason="Organization not found")
             return
         org_id = org.id
@@ -100,8 +104,8 @@ async def display_socket(ws: WebSocket, slug: str):
         payload["org"]["logo_url"] = org.logo_url
 
     await hub.connect("display", str(org_id), ws)
-    await ws.send_json({"type": "display.updated", "payload": payload})
     try:
+        await ws.send_json({"type": "display.updated", "payload": payload})
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:

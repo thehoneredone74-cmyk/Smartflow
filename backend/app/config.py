@@ -24,6 +24,16 @@ class Settings(BaseSettings):
     auto_create_tables: bool = True
     seed_demo: bool = False
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_postgres_scheme(cls, value):
+        # Managed hosts (Render, Neon, Heroku) hand out postgres:// URLs; the installed driver is psycopg.
+        if isinstance(value, str):
+            for prefix in ("postgres://", "postgresql://"):
+                if value.startswith(prefix):
+                    return "postgresql+psycopg://" + value[len(prefix):]
+        return value
+
     @field_validator("allowed_origins", mode="before")
     @classmethod
     def split_origins(cls, value):

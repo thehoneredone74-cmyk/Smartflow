@@ -132,7 +132,7 @@ export default function Counters() {
                       </span>
                       <div>
                         <p className="text-[14px] font-semibold text-slate-900">{counter.name}</p>
-                        <p className="text-[10.5px] text-slate-400">{counter.services.length} linked service{counter.services.length === 1 ? "" : "s"}</p>
+                        <p className="text-[12px] text-slate-400">{counter.services.length} linked service{counter.services.length === 1 ? "" : "s"}</p>
                       </div>
                     </div>
                     <Badge tone={counter.is_open ? "green" : "slate"} dot>{counter.is_open ? "Open" : "Closed"}</Badge>
@@ -142,14 +142,14 @@ export default function Counters() {
                     {counter.services.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5">
                         {counter.services.map((service) => (
-                          <span key={service.id} className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2 py-1 text-[10.5px] font-medium text-slate-600 ring-1 ring-line">
-                            <span className="font-mono text-[9px] text-slate-400">{service.prefix}</span>
+                          <span key={service.id} className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2 py-1 text-[12px] font-medium text-slate-600 ring-1 ring-line">
+                            <span className="font-mono text-[11px] text-slate-400">{service.prefix}</span>
                             {service.name}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <p className="rounded-xl border border-dashed border-line px-3 py-3 text-center text-[11px] text-slate-400">
+                      <p className="rounded-xl border border-dashed border-line px-3 py-3 text-center text-[12px] text-slate-400">
                         No services linked — staff cannot call tickets here.
                       </p>
                     )}
@@ -320,21 +320,21 @@ function CounterModal({
                     onChange={() => toggleService(service.id)}
                     className="h-4 w-4 rounded accent-brand-600"
                   />
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 font-mono text-[9px] font-semibold text-slate-500">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 font-mono text-[11px] font-semibold text-slate-500">
                     {service.prefix}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[12px] font-medium text-slate-700">{service.name}</span>
-                    <span className="block text-[10px] text-slate-400">
+                    <span className="block text-[11.5px] text-slate-400">
                       {service.is_active ? `${service.avg_duration_minutes} min average` : "Inactive service"}
                     </span>
                   </span>
                 </label>
               );
             })}
-            {services.length === 0 ? <p className="px-2 py-3 text-center text-[11px] text-slate-400">No services available.</p> : null}
+            {services.length === 0 ? <p className="px-2 py-3 text-center text-[12px] text-slate-400">No services available.</p> : null}
           </div>
-          <p className="mt-1.5 text-[10.5px] text-slate-400">A counter can handle multiple services.</p>
+          <p className="mt-1.5 text-[12px] text-slate-400">A counter can handle multiple services.</p>
         </div>
 
         <div className="rounded-xl border border-line bg-surface/60 p-3.5">
@@ -346,7 +346,7 @@ function CounterModal({
           />
         </div>
 
-        {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{error}</p> : null}
+        {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{error}</p> : null}
       </div>
     </Modal>
   );

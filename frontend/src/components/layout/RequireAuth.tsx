@@ -10,12 +10,15 @@ export function RequireAuth() {
 
   if (loading) return <PageLoader label="Checking your session" />;
   if (!me) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  if (me.organizations.length === 0 && location.pathname !== "/no-org") {
+    return <Navigate to="/no-org" replace />;
+  }
   return <Outlet />;
 }
 
 export function RequireRole({ roles }: { roles: Role[] }) {
   const { role } = useOrg();
-  if (!role) return <Navigate to="/login" replace />;
+  if (!role) return <Navigate to="/no-org" replace />;
   if (!roles.includes(role)) return <Navigate to={homeFor(role)} replace />;
   return <Outlet />;
 }

@@ -95,7 +95,7 @@ export default function StaffHistory() {
             </div>
             <button
               onClick={() => setDay(todayInput())}
-              className="h-10 rounded-xl px-2 text-[11.5px] font-semibold text-brand-600 transition hover:text-brand-700"
+              className="h-10 rounded-xl px-2 text-[12.5px] font-semibold text-brand-600 transition hover:text-brand-700"
             >
               Today
             </button>
@@ -134,14 +134,14 @@ export default function StaffHistory() {
                   <Td>
                     <span className="font-mono text-[12px] font-semibold text-slate-800">{item.number}</span>
                   </Td>
-                  <Td className="text-[11.5px] text-slate-600">{item.service}</Td>
+                  <Td className="text-[12.5px] text-slate-600">{item.service}</Td>
                   <Td><StatusBadge status={item.status} /></Td>
                   <Td>
-                    <p className="text-[11px] text-slate-500">{formatTime(item.created_at)}</p>
-                    <p className="text-[9.5px] text-slate-400">{formatDateTime(item.created_at)}</p>
+                    <p className="text-[12px] text-slate-500">{formatTime(item.created_at)}</p>
+                    <p className="text-[11px] text-slate-400">{formatDateTime(item.created_at)}</p>
                   </Td>
-                  <Td align="right" className="text-[11.5px] text-slate-500 tabular">{minutesLabel(item.wait_minutes)}</Td>
-                  <Td align="right" className="text-[11.5px] text-slate-500 tabular">
+                  <Td align="right" className="text-[12.5px] text-slate-500 tabular">{minutesLabel(item.wait_minutes)}</Td>
+                  <Td align="right" className="text-[12.5px] text-slate-500 tabular">
                     {item.status === "completed" ? minutesLabel(item.service_minutes) : "—"}
                   </Td>
                 </Tr>

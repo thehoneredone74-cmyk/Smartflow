@@ -79,7 +79,7 @@ export default function Analytics() {
                   key={period}
                   onClick={() => setDays(period)}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-[11.5px] font-semibold transition",
+                    "rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition",
                     days === period ? "bg-ink-900 text-white" : "text-slate-500 hover:text-slate-800",
                   )}
                 >
@@ -97,7 +97,7 @@ export default function Analytics() {
         }
       />
 
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-white/70 px-3.5 py-2 text-[11px] text-muted">
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-white/70 px-3.5 py-2 text-[12px] text-muted">
         <TrendingUp className="h-3.5 w-3.5 text-brand-500" />
         Headline metrics reflect <span className="font-semibold text-slate-700">today</span> in
         <span className="font-semibold text-slate-700">{org?.name}</span> timezone. Trends cover the last {days} days.
@@ -143,7 +143,7 @@ export default function Analytics() {
             title={`Ticket volume · last ${days} days`}
             description="Daily tickets issued and completed"
             action={
-              <div className="flex items-center gap-3 text-[10.5px] text-slate-500">
+              <div className="flex items-center gap-3 text-[12px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-500" /> Issued</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Served</span>
               </div>

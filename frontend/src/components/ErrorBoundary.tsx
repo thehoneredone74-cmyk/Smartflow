@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           >
             Reload SmartFlow
           </button>
-          <p className="mt-4 font-mono text-[10px] text-slate-400">{this.state.error.message}</p>
+          <p className="mt-4 font-mono text-[11.5px] text-slate-400">{this.state.error.message}</p>
         </div>
       </div>
     );

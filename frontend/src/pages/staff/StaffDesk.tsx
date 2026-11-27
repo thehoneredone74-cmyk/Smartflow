@@ -195,7 +195,7 @@ export default function StaffDesk() {
             >
               <History className="h-4 w-4 text-slate-400" /> My history
             </a>
-            <Button onClick={callNext} disabled={!counter || calling} className="min-w-40">
+            <Button variant="accent" size="lg" onClick={callNext} disabled={!counter || calling} className="min-w-44">
               {calling ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
               Call next
             </Button>
@@ -220,7 +220,7 @@ export default function StaffDesk() {
             <StatCard label="Avg. service" value={minutesLabel(state.data?.metrics.avg_service_minutes ?? 0)} icon={<Timer className="h-4 w-4" />} loading={state.isLoading} accent="violet" hint="your completed tickets" />
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-[1.05fr_1fr]">
+          <div className="grid gap-4 lg:grid-cols-[1.05fr_1fr]">
             <Card className="overflow-hidden">
               <CardHeader
                 title="Your counter"
@@ -245,11 +245,11 @@ export default function StaffDesk() {
                 ) : (
                   <>
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-[11px] font-medium text-slate-400">Next ticket service</p>
+                      <p className="text-[12px] font-medium text-slate-400">Next ticket service</p>
                       <Select
                         value={serviceFilter}
                         onChange={(event) => setServiceFilter(event.target.value)}
-                        className="h-8 w-48 text-[11.5px]"
+                        className="h-8 w-48 text-[12.5px]"
                       >
                         <option value="">Any service</option>
                         {counter.services.map((service) => (
@@ -272,16 +272,16 @@ export default function StaffDesk() {
                                     <StatusBadge status={ticket.status} />
                                     <PriorityBadge priority={ticket.priority} />
                                   </div>
-                                  <p className="mt-3 font-display text-5xl leading-none tracking-tight">{ticket.number}</p>
+                                  <p className="mt-3 font-mono text-5xl font-semibold leading-none tracking-tight tabular">{ticket.number}</p>
                                   <p className="mt-2 text-[12.5px] font-medium text-white/70">{ticket.service}</p>
-                                  <p className="mt-0.5 text-[11px] text-white/40">
+                                  <p className="mt-0.5 text-[12px] text-white/40">
                                     {ticket.customer_name || "Walk-in customer"} · waited {minutesLabel(ticket.wait_minutes)}
                                   </p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="text-[10px] uppercase tracking-wider text-white/40">Counter</p>
+                                  <p className="text-[11.5px] uppercase tracking-wider text-white/40">Counter</p>
                                   <p className="mt-1 text-sm font-semibold">{ticket.counter}</p>
-                                  <p className="mt-3 text-[10px] text-white/40">
+                                  <p className="mt-3 text-[11.5px] text-white/40">
                                     {ticket.status === "called" ? "Waiting for customer" : "In service"}
                                   </p>
                                 </div>
@@ -292,7 +292,7 @@ export default function StaffDesk() {
                                   <>
                                     <Button
                                       variant="secondary"
-                                      size="sm"
+                                      size="md"
                                       onClick={() => runAction(ticket, "recall")}
                                       disabled={Boolean(busy)}
                                       className="bg-white/10 text-white ring-white/15 hover:bg-white/15"
@@ -301,7 +301,7 @@ export default function StaffDesk() {
                                       Recall
                                     </Button>
                                     <Button
-                                      size="sm"
+                                      size="md"
                                       onClick={() => runAction(ticket, "start")}
                                       disabled={Boolean(busy)}
                                       className="bg-emerald-500 hover:bg-emerald-600"
@@ -312,7 +312,7 @@ export default function StaffDesk() {
                                   </>
                                 ) : (
                                   <Button
-                                    size="sm"
+                                    size="md"
                                     onClick={() => runAction(ticket, "complete")}
                                     disabled={Boolean(busy)}
                                     className="bg-emerald-500 hover:bg-emerald-600"
@@ -348,7 +348,7 @@ export default function StaffDesk() {
                                 <button
                                   onClick={() => setCancelTicket(ticket)}
                                   disabled={Boolean(busy)}
-                                  className="ml-auto rounded-lg px-2 py-1 text-[11px] font-semibold text-rose-300/80 transition hover:bg-rose-500/10 hover:text-rose-200 disabled:opacity-50"
+                                  className="ml-auto rounded-lg px-2 py-1 text-[12px] font-semibold text-rose-300/80 transition hover:bg-rose-500/10 hover:text-rose-200 disabled:opacity-50"
                                 >
                                   Cancel ticket
                                 </button>
@@ -363,12 +363,12 @@ export default function StaffDesk() {
                           <ArrowRight className="h-5 w-5" />
                         </span>
                         <p className="mt-4 text-[13.5px] font-semibold text-slate-800">Desk is clear</p>
-                        <p className="mx-auto mt-1 max-w-xs text-[11.5px] leading-relaxed text-slate-400">
+                        <p className="mx-auto mt-1 max-w-xs text-[12.5px] leading-relaxed text-slate-400">
                           {state.data?.metrics.waiting_total
                             ? `${state.data.metrics.waiting_total} customer${state.data.metrics.waiting_total === 1 ? "" : "s"} waiting across your services.`
                             : "No one is waiting. The next ticket will appear here the moment it's taken."}
                         </p>
-                        <Button onClick={callNext} disabled={!counter || calling} className="mt-4">
+                        <Button variant="accent" onClick={callNext} disabled={!counter || calling} className="mt-4">
                           {calling ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
                           Call next customer
                         </Button>
@@ -416,19 +416,19 @@ export default function StaffDesk() {
                               <span className="font-mono text-[12px] font-semibold text-slate-800">{row.number}</span>
                               <PriorityBadge priority={row.priority} />
                             </div>
-                            <p className="mt-0.5 text-[10px] text-slate-400">
+                            <p className="mt-0.5 text-[11.5px] text-slate-400">
                               {row.customer_name || "Walk-in"}
                               {filteredWaiting[0]?.id === row.id ? " · next up" : ""}
                             </p>
                           </Td>
                           <Td>
-                            <p className="text-[11.5px] text-slate-600">{row.service}</p>
+                            <p className="text-[12.5px] text-slate-600">{row.service}</p>
                           </Td>
                           <Td align="right">
-                            <p className={cn("text-[11.5px] font-medium", row.wait_minutes >= 20 ? "text-amber-600" : "text-slate-500")}>
+                            <p className={cn("text-[12.5px] font-medium", row.wait_minutes >= 20 ? "text-amber-600" : "text-slate-500")}>
                               {minutesLabel(row.wait_minutes)}
                             </p>
-                            <p className="text-[9.5px] text-slate-400">{formatTime(row.created_at)}</p>
+                            <p className="text-[11px] text-slate-400">{formatTime(row.created_at)}</p>
                           </Td>
                         </Tr>
                       ))}
@@ -442,7 +442,7 @@ export default function StaffDesk() {
                   description={search ? "Try a different number or name." : "New tickets will show up here in real time."}
                 />
               )}
-              <div className="flex items-center justify-between gap-2 border-t border-line px-5 py-3 text-[10.5px] text-slate-400">
+              <div className="flex items-center justify-between gap-2 border-t border-line px-5 py-3 text-[12px] text-slate-400">
                 <span>Priority tickets are called first, then first-come-first-served.</span>
                 <Link to="/staff/history" className="font-semibold text-brand-600 hover:text-brand-700">
                   History
@@ -520,7 +520,7 @@ export default function StaffDesk() {
           </Select>
         </Field>
         {counter && counter.services.length < 2 ? (
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-[11px] text-amber-700">
+          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-[12px] text-amber-700">
             This counter only serves one service. Add another service to the counter to enable transfers.
           </p>
         ) : null}

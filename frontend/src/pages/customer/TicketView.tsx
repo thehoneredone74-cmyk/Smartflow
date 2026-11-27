@@ -108,7 +108,7 @@ export default function TicketView() {
         new Notification(status === "called" ? `Ticket ${ticket.number} called` : `Ticket ${ticket.number} is being served`, {
           body: counterName ? `Please go to ${counterName}.` : "Please proceed to the counter.",
           tag: `smartflow-${ticket.id}`,
-          icon: "/favicon.svg",
+          icon: "/favicon.png",
         });
       } else if (
         status === "waiting" &&
@@ -119,7 +119,7 @@ export default function TicketView() {
         new Notification(`You're almost up — ${ticket.number}`, {
           body: `Position ${ticket.position}. Head toward the service area.`,
           tag: `smartflow-almost-${ticket.id}`,
-          icon: "/favicon.svg",
+          icon: "/favicon.png",
         });
       }
     }
@@ -235,7 +235,7 @@ export default function TicketView() {
           <div className="flex items-center gap-2">
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold",
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold",
                 connected ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700",
               )}
             >
@@ -244,13 +244,13 @@ export default function TicketView() {
             </span>
             <button
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-2.5 py-1.5 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50"
             >
               <Copy className="h-3.5 w-3.5" /> Copy link
             </button>
             <button
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-2.5 py-1.5 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50"
             >
               <Share2 className="h-3.5 w-3.5" /> Share
             </button>
@@ -258,13 +258,13 @@ export default function TicketView() {
         </div>
 
         <article className="mt-4 overflow-hidden rounded-[26px] border border-line bg-white shadow-float">
-          <div className="relative overflow-hidden bg-ink-950 px-6 py-7 text-white sm:px-8 sm:py-9">
+          <div className="ticket-hero relative overflow-hidden bg-ink-950 px-6 py-7 text-white sm:px-8 sm:py-9">
             <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
-            <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" />
+            <div className="print-hide pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-coral-500/15 blur-3xl" />
             <div className="relative">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">Digital ticket</p>
+                  <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-white/35">Digital ticket</p>
                   <div className="mt-1 flex items-center gap-2.5">
                     <p className="text-[13px] font-semibold text-white/80">{ticket.service_name}</p>
                     <PriorityBadge priority={ticket.priority} />
@@ -282,7 +282,7 @@ export default function TicketView() {
 
               <div className="mt-7 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-3.5">
                 <div className="px-4">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/30">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/30">
                     {ticket.status === "waiting" ? "Position" : "Ticket state"}
                   </p>
                   <p className="mt-1 text-lg font-semibold tabular">
@@ -290,11 +290,11 @@ export default function TicketView() {
                   </p>
                 </div>
                 <div className="px-4">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/30">People ahead</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/30">People ahead</p>
                   <p className="mt-1 text-lg font-semibold tabular">{ticket.status === "waiting" ? ticket.people_ahead : "—"}</p>
                 </div>
                 <div className="px-4">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/30">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/30">
                     {ticket.counter ? "Counter" : "Est. wait"}
                   </p>
                   <p className="mt-1 truncate text-lg font-semibold tabular">
@@ -341,19 +341,19 @@ export default function TicketView() {
                         <div className="flex flex-col items-center gap-1.5">
                           <span
                             className={cn(
-                              "flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-semibold transition",
+                              "flex h-6 w-6 items-center justify-center rounded-full border text-[11.5px] font-semibold transition",
                               dead
                                 ? "border-slate-200 bg-slate-50 text-slate-300"
                                 : done
                                   ? "border-emerald-500 bg-emerald-500 text-white"
                                   : current
-                                    ? "border-brand-600 bg-brand-600 text-white shadow-[0_0_0_4px_rgba(59,109,251,0.12)]"
+                                    ? "border-coral-500 bg-coral-500 text-white shadow-[0_0_0_4px_rgba(234,90,56,0.14)]"
                                     : "border-slate-200 bg-white text-slate-300",
                             )}
                           >
                             {done ? <Check className="h-3 w-3" /> : index + 1}
                           </span>
-                          <span className={cn("text-[9.5px] font-medium", current ? "text-slate-800" : "text-slate-400")}>
+                          <span className={cn("text-[11px] font-medium", current ? "text-slate-800" : "text-slate-400")}>
                             {step.label}
                           </span>
                         </div>
@@ -366,7 +366,7 @@ export default function TicketView() {
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-4 text-[11.5px]">
+              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-4 text-[12.5px]">
                 <MetaRow icon={<Clock className="h-3.5 w-3.5" />} label="Joined" value={formatTime(ticket.created_at)} />
                 <MetaRow icon={<Timer className="h-3.5 w-3.5" />} label="Waiting" value={minutesLabel(ticket.waiting_minutes)} />
                 <MetaRow icon={<Users className="h-3.5 w-3.5" />} label="Service" value={ticket.service_name} />
@@ -377,15 +377,15 @@ export default function TicketView() {
                 <div className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-surface/70 px-3.5 py-3 print:hidden">
                   <Bell className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11.5px] font-semibold text-slate-700">Get alerted when it's your turn</p>
-                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">
+                    <p className="text-[12.5px] font-semibold text-slate-700">Get alerted when it's your turn</p>
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
                       {alertsBlocked
                         ? "Notifications are blocked in this browser. Keep this page open to watch your position."
                         : "Allow browser notifications for this ticket. No phone number required."}
                     </p>
                   </div>
                   {!alertsBlocked ? (
-                    <button onClick={enableAlerts} className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[10.5px] font-semibold text-brand-600 shadow-xs ring-1 ring-line hover:bg-brand-50">
+                    <button onClick={enableAlerts} className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[12px] font-semibold text-brand-600 shadow-xs ring-1 ring-line hover:bg-brand-50">
                       Enable
                     </button>
                   ) : null}
@@ -395,14 +395,14 @@ export default function TicketView() {
 
             <div className="flex flex-col items-center gap-3 sm:w-[168px]">
               <div className="rounded-2xl border border-line bg-white p-3 shadow-card">
-                <QRCodeSVG value={window.location.href} size={128} bgColor="#ffffff" fgColor="#0a1020" level="M" />
+                <QRCodeSVG value={window.location.href} size={128} bgColor="#fffdf7" fgColor="#0a1322" level="M" />
               </div>
-              <p className="max-w-[160px] text-center text-[10px] leading-relaxed text-slate-400">
+              <p className="max-w-[160px] text-center text-[11.5px] leading-relaxed text-slate-400">
                 Scan to reopen this ticket on another device
               </p>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 print:hidden"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50 print:hidden"
               >
                 <Printer className="h-3.5 w-3.5" /> Print ticket
               </button>
@@ -411,8 +411,8 @@ export default function TicketView() {
         </article>
 
         <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-4 shadow-card sm:flex-row print:hidden">
-          <div className="flex items-center gap-2 text-[11.5px] text-muted">
-            <Sparkles className="h-4 w-4 text-brand-500" />
+          <div className="flex items-center gap-2 text-[12.5px] text-muted">
+            <Sparkles className="h-4 w-4 text-coral-500" />
             {isTerminal
               ? "This ticket is closed. You can take a new one whenever you need."
               : "Your position updates automatically — no need to refresh."}
@@ -433,7 +433,7 @@ export default function TicketView() {
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-2 text-[10.5px] text-slate-400 print:hidden">
+        <div className="mt-5 flex items-center justify-center gap-2 text-[12px] text-slate-400 print:hidden">
           <span>Keep this link private — anyone with it can view your ticket.</span>
           <Link to="/tickets" className="inline-flex items-center gap-0.5 font-semibold text-slate-500 hover:text-slate-800">
             My tickets <ChevronRight className="h-3 w-3" />
@@ -479,7 +479,7 @@ function StatusPill({ status }: { status: TicketStatus }) {
     no_show: "No show",
   };
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset", styles[status])}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ring-1 ring-inset", styles[status])}>
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {labels[status]}
     </span>

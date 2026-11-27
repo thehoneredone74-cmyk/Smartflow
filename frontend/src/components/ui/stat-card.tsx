@@ -44,7 +44,7 @@ export function StatCard({
       ) : (
         <p className="mt-2 text-[26px] font-semibold leading-none tracking-tight text-ink-900 tabular">{value}</p>
       )}
-      <div className="mt-3 flex min-h-5 items-center gap-2 text-[11px]">
+      <div className="mt-3 flex min-h-5 items-center gap-2 text-[12px]">
         {hasDelta ? (
           <span
             className={cn(

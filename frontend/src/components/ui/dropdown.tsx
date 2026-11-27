@@ -35,7 +35,7 @@ export function DropdownContent({
 export function DropdownLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <DropdownPrimitive.Label
-      className={cn("px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400", className)}
+      className={cn("px-2.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-400", className)}
     >
       {children}
     </DropdownPrimitive.Label>

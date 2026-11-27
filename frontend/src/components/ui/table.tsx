@@ -28,7 +28,7 @@ export function Th({
   return (
     <th
       className={cn(
-        "whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400",
+        "whitespace-nowrap px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-slate-400",
         align === "right" && "text-right",
         align === "center" && "text-center",
         className,

@@ -4,7 +4,7 @@ import uuid
 from collections import defaultdict
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -158,14 +158,31 @@ async def update_employee(
         raise HTTPException(400, "You cannot modify your own membership")
 
     data = payload.model_dump(exclude_unset=True)
+
+    other_org_count = int(
+        (
+            await session.execute(
+                select(func.count(Membership.id)).where(
+                    Membership.user_id == user_id,
+                    Membership.org_id != ctx.org.id,
+                    Membership.is_active.is_(True),
+                )
+            )
+        ).scalar_one()
+    )
+    is_multi_org = other_org_count > 0
+
     if "full_name" in data and data["full_name"]:
+        if is_multi_org:
+            raise HTTPException(403, "Cannot modify global profile of a user who belongs to other organizations")
         user.full_name = data["full_name"].strip()
     if data.get("password"):
+        if is_multi_org:
+            raise HTTPException(403, "Cannot change password of a user who belongs to other organizations")
         user.password_hash = hash_password(data["password"])
     if data.get("role") in (ROLE_STAFF, ROLE_ADMIN):
         membership.role = data["role"]
     if "is_active" in data:
-        user.is_active = bool(data["is_active"])
         membership.is_active = bool(data["is_active"])
 
     mapping, _ = await _assignments_map(session, ctx.org.id)

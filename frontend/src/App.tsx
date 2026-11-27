@@ -18,6 +18,7 @@ import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import NotFound from "@/pages/NotFound";
 
+const NoOrganization = lazy(() => import("@/pages/NoOrganization"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const CustomerPortal = lazy(() => import("@/pages/customer/CustomerPortal"));
 const TicketView = lazy(() => import("@/pages/customer/TicketView"));
@@ -58,6 +59,7 @@ export default function App() {
             <Route path="/display/:slug" element={<DisplayScreen />} />
 
             <Route element={<RequireAuth />}>
+              <Route path="/no-org" element={<NoOrganization />} />
               <Route element={<AppShell />}>
                 <Route element={<RequireRole roles={["owner", "admin"]} />}>
                   <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
@@ -87,8 +89,10 @@ export default function App() {
             toastOptions={{
               style: {
                 borderRadius: "14px",
-                border: "1px solid #e7ebf4",
-                boxShadow: "0 24px 60px -28px rgba(8, 15, 35, 0.35)",
+                border: "1px solid #e8e1d0",
+                background: "#fffdf7",
+                color: "#14203a",
+                boxShadow: "0 24px 60px -28px rgba(10, 19, 34, 0.35)",
                 fontFamily: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
                 fontSize: "13px",
               },

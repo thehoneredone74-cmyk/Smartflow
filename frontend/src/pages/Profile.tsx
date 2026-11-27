@@ -151,7 +151,7 @@ export default function Profile() {
                     <Input value={me.user.email} disabled />
                   </Field>
                 </div>
-                {nameError ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{nameError}</p> : null}
+                {nameError ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{nameError}</p> : null}
                 <div className="flex justify-end">
                   <Button type="submit" disabled={savingName || name === null}>
                     {savingName ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UserRound className="h-4 w-4" />}
@@ -200,7 +200,7 @@ export default function Profile() {
                     />
                   </Field>
                 </div>
-                {passwordError ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{passwordError}</p> : null}
+                {passwordError ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{passwordError}</p> : null}
                 <div className="flex justify-end">
                   <Button type="submit" disabled={savingPassword || !passwords.current}>
                     {savingPassword ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
@@ -227,7 +227,7 @@ export default function Profile() {
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-[12px] font-semibold text-slate-800">{organization.name}</p>
-                      <p className="text-[10px] text-slate-400">/{organization.slug}</p>
+                      <p className="text-[11.5px] text-slate-400">/{organization.slug}</p>
                     </div>
                   </div>
                   <Badge tone={roleTone[organization.role] ?? "slate"}>{organization.role}</Badge>
@@ -238,7 +238,7 @@ export default function Profile() {
 
           <Card>
             <CardHeader title="Security" />
-            <CardBody className="space-y-3 pt-3 text-[11px] leading-relaxed text-muted">
+            <CardBody className="space-y-3 pt-3 text-[12px] leading-relaxed text-muted">
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                 Sessions are stored in HttpOnly cookies and rotate automatically. Password hashes use scrypt with a
@@ -251,7 +251,7 @@ export default function Profile() {
             <CardBody className="flex items-center justify-between gap-3 pt-5">
               <div>
                 <p className="text-[12px] font-semibold text-slate-800">Sign out</p>
-                <p className="text-[10.5px] text-slate-400">End this session on this device.</p>
+                <p className="text-[12px] text-slate-400">End this session on this device.</p>
               </div>
               <Button variant="secondary" onClick={signOut} className="text-rose-600 ring-rose-100 hover:bg-rose-50">
                 <LogOut className="h-4 w-4" /> Sign out

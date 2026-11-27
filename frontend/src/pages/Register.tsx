@@ -47,7 +47,7 @@ export default function Register() {
     );
   }
 
-  if (me) return <Navigate to={homeFor(me.organizations[0]?.role)} replace />;
+  if (me) return <Navigate to={me.organizations.length === 0 ? "/no-org" : homeFor(me.organizations[0]?.role)} replace />;
 
   const effectiveSlug = slugTouched ? slug : slugify(orgName);
   const slugValid = /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])?$/.test(effectiveSlug);
@@ -92,21 +92,21 @@ export default function Register() {
           <Logo tone="dark" />
         </Link>
         <div className="relative my-auto max-w-md py-16">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold text-white/60">
-            <Sparkles className="h-3 w-3 text-brand-300" /> Your workspace in minutes
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11.5px] font-semibold text-white/60">
+            <Sparkles className="h-3 w-3 text-coral-400" /> Your workspace in minutes
           </span>
           <p className="mt-5 font-display text-[42px] italic leading-[1.06] tracking-tight">
-            One branch. One queue. One calm rhythm.
+            One branch. One queue. One <span className="text-coral-300">calm rhythm.</span>
           </p>
           <p className="mt-5 text-[13.5px] leading-relaxed text-white/45">
             Start with services, counters and your team. Your public booking link and display screen are ready the
             moment you finish setup.
           </p>
           <div className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-white/70">
+            <div className="flex items-center gap-2 text-[12px] font-semibold text-white/70">
               <Building2 className="h-3.5 w-3.5 text-brand-300" /> What you get
             </div>
-            <ul className="mt-3 grid gap-2 text-[11.5px] text-white/45">
+            <ul className="mt-3 grid gap-2 text-[12.5px] text-white/45">
               {["Admin console and live dashboard", "Staff desk with queue actions", "Public ticket page and TV display", "Real analytics from day one"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-emerald-400/80" /> {item}
@@ -115,7 +115,7 @@ export default function Register() {
             </ul>
           </div>
         </div>
-        <div className="relative flex items-center gap-2 text-[11px] text-white/30">
+        <div className="relative flex items-center gap-2 text-[12px] text-white/30">
           <ShieldCheck className="h-3.5 w-3.5" /> Tenant data is isolated at the query layer
         </div>
       </aside>
@@ -135,7 +135,7 @@ export default function Register() {
 
         <div className="mx-auto w-full max-w-[460px] flex-1 py-10">
           <div className="animate-fade-up">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Get started</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-600">Get started</p>
             <h1 className="mt-2 text-[30px] font-semibold tracking-[-0.03em] text-ink-900">Create your workspace</h1>
             <p className="mt-2 text-[13px] leading-relaxed text-muted">
               You will be the owner. Invite staff and admins after setup.
@@ -143,7 +143,7 @@ export default function Register() {
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div className="space-y-4 rounded-2xl border border-line bg-white p-4 shadow-xs">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">Organization</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-400">Organization</p>
                 <div>
                   <Label htmlFor="orgName">Organization name</Label>
                   <Input
@@ -170,7 +170,7 @@ export default function Register() {
                       }}
                       aria-invalid={Boolean(effectiveSlug) && !slugValid}
                     />
-                    <p className="mt-1 truncate text-[10px] text-slate-400">Public link: /q/{effectiveSlug || "your-workspace"}</p>
+                    <p className="mt-1 truncate text-[11.5px] text-slate-400">Public link: /q/{effectiveSlug || "your-workspace"}</p>
                   </div>
                   <div>
                     <Label htmlFor="timezone">Timezone</Label>
@@ -186,7 +186,7 @@ export default function Register() {
               </div>
 
               <div className="space-y-4 rounded-2xl border border-line bg-white p-4 shadow-xs">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">Owner account</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-400">Owner account</p>
                 <div>
                   <Label htmlFor="adminName">Full name</Label>
                   <Input
@@ -249,7 +249,7 @@ export default function Register() {
                       onChange={(event) => setConfirm(event.target.value)}
                       aria-invalid={!passwordsMatch}
                     />
-                    {!passwordsMatch ? <p className="mt-1 text-[10px] font-medium text-rose-600">Passwords do not match</p> : null}
+                    {!passwordsMatch ? <p className="mt-1 text-[11.5px] font-medium text-rose-600">Passwords do not match</p> : null}
                   </div>
                 </div>
               </div>
@@ -260,12 +260,12 @@ export default function Register() {
                 </p>
               ) : null}
 
-              <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+              <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting}>
                 {submitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
                 Create workspace
                 {!submitting ? <ArrowRight className="h-4 w-4" /> : null}
               </Button>
-              <p className="text-center text-[10.5px] leading-relaxed text-slate-400">
+              <p className="text-center text-[12px] leading-relaxed text-slate-400">
                 By creating a workspace you agree to operate it responsibly. You can change your organization
                 details and queue rules at any time.
               </p>

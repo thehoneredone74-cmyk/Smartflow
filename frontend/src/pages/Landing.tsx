@@ -59,9 +59,9 @@ const surfaces = [
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-ink-950 text-white">
+    <div className="min-h-screen overflow-x-clip bg-ink-950 text-white">
       <div className="pointer-events-none fixed inset-0 grid-lines opacity-60" />
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[560px] bg-[radial-gradient(70%_60%_at_50%_-10%,rgba(59,109,251,0.32),transparent_70%)]" />
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-[560px] bg-[radial-gradient(55%_50%_at_72%_-12%,rgba(234,90,56,0.17),transparent_70%),radial-gradient(70%_60%_at_28%_-10%,rgba(65,103,143,0.34),transparent_70%)]" />
 
       <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-ink-950/70 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center gap-8 px-5">
@@ -86,7 +86,7 @@ export default function Landing() {
             >
               Sign in
             </Link>
-            <Link to="/register" className={buttonStyles({ variant: "primary", size: "md" })}>
+            <Link to="/register" className={buttonStyles({ variant: "accent", size: "md" })}>
               Start free
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -97,13 +97,13 @@ export default function Landing() {
       <main className="relative">
         <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-24">
           <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-white/65">
-              <Sparkles className="h-3.5 w-3.5 text-brand-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[12px] font-semibold text-white/65">
+              <Sparkles className="h-3.5 w-3.5 text-coral-400" />
               Digital queue management for real service floors
             </div>
             <h1 className="mt-6 max-w-xl text-balance text-[44px] font-semibold leading-[1.03] tracking-[-0.035em] sm:text-[58px]">
               Every line, finally
-              <span className="font-display italic text-brand-300"> quiet.</span>
+              <span className="font-display italic text-coral-400"> quiet.</span>
             </h1>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/55">
               SmartFlow turns walk-in chaos into a calm, measurable flow. One queue engine powers the customer
@@ -111,7 +111,7 @@ export default function Landing() {
               audited end to end.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/register" className={buttonStyles({ variant: "primary", size: "lg" })}>
+              <Link to="/register" className={buttonStyles({ variant: "accent", size: "lg" })}>
                 Create your workspace
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -119,11 +119,11 @@ export default function Landing() {
                 to="/q/meridian-bank"
                 className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white/80 transition hover:bg-white/[0.08] hover:text-white"
               >
-                <QrCode className="h-4 w-4 text-brand-300" />
+                <QrCode className="h-4 w-4 text-coral-400" />
                 Open a live ticket
               </Link>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-white/40">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] font-medium text-white/40">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-emerald-400" /> No credit card
               </span>
@@ -149,7 +149,7 @@ export default function Landing() {
             ].map((stat) => (
               <div key={stat.label} className="px-4 py-3 text-center sm:border-l sm:border-white/[0.07] sm:first:border-l-0">
                 <p className="text-2xl font-semibold tracking-tight">{stat.value}</p>
-                <p className="mt-1 text-[11px] text-white/40">{stat.label}</p>
+                <p className="mt-1 text-[12px] text-white/40">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -223,9 +223,9 @@ export default function Landing() {
                 <Link
                   key={surface.title}
                   to={surface.to}
-                  className="group flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-brand-400/30 hover:bg-white/[0.05]"
+                  className="group flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-coral-400/30 hover:bg-white/[0.05]"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition group-hover:text-brand-300">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition group-hover:text-coral-300">
                     <surface.icon className="h-5 w-5" />
                   </span>
                   <span>
@@ -234,7 +234,7 @@ export default function Landing() {
                       <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-white/25 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
                     </span>
                     <span className="mt-1 block text-[12.5px] leading-relaxed text-white/45">{surface.copy}</span>
-                    <span className="mt-2 block text-[11px] font-semibold text-brand-300/80">{surface.label}</span>
+                    <span className="mt-2 block text-[12px] font-semibold text-coral-300/90">{surface.label}</span>
                   </span>
                 </Link>
               ))}
@@ -262,7 +262,7 @@ export default function Landing() {
                   ["03", "Everyone sees it", "Positions, counters, ETAs and the public display update in under a second."],
                 ].map(([step, title, copy]) => (
                   <div key={step} className="flex gap-4">
-                    <span className="font-display text-xl italic text-brand-300/60">{step}</span>
+                    <span className="font-display text-xl italic text-coral-400/80">{step}</span>
                     <div>
                       <p className="text-[13.5px] font-semibold">{title}</p>
                       <p className="mt-0.5 text-[12.5px] leading-relaxed text-white/40">{copy}</p>
@@ -276,16 +276,16 @@ export default function Landing() {
               <div className="rounded-[20px] border border-white/[0.07] bg-ink-900/80 p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/30">Now serving</p>
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white/30">Now serving</p>
                     <p className="mt-2 text-6xl font-semibold tracking-[-0.04em] tabular">A-042</p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-400/20">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11.5px] font-semibold text-emerald-300 ring-1 ring-emerald-400/20">
                       <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
                       Serving
                     </span>
-                    <p className="mt-2 text-[11px] text-white/35">Counter 03</p>
-                    <p className="text-[11px] text-white/35">Consultation</p>
+                    <p className="mt-2 text-[12px] text-white/35">Counter 03</p>
+                    <p className="text-[12px] text-white/35">Consultation</p>
                   </div>
                 </div>
                 <div className="mt-6 space-y-2">
@@ -299,11 +299,11 @@ export default function Landing() {
                       className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] px-3.5 py-2.5"
                     >
                       <span className="w-12 text-[13px] font-semibold tabular">{num}</span>
-                      <span className="flex-1 text-[11px] text-white/40">{status}</span>
-                      <span className="flex items-center gap-1 text-[10px] text-white/30">
+                      <span className="flex-1 text-[12px] text-white/40">{status}</span>
+                      <span className="flex items-center gap-1 text-[11.5px] text-white/30">
                         <Timer className="h-3 w-3" /> {eta}
                       </span>
-                      {index === 0 ? <span className="h-1.5 w-1.5 rounded-full bg-brand-400" /> : null}
+                      {index === 0 ? <span className="h-1.5 w-1.5 rounded-full bg-coral-400" /> : null}
                     </div>
                   ))}
                 </div>
@@ -315,7 +315,7 @@ export default function Landing() {
                   ].map(([value, label]) => (
                     <div key={label} className="px-3 text-center">
                       <p className="text-lg font-semibold tabular">{value}</p>
-                      <p className="text-[10px] text-white/35">{label}</p>
+                      <p className="text-[11.5px] text-white/35">{label}</p>
                     </div>
                   ))}
                 </div>
@@ -365,16 +365,19 @@ export default function Landing() {
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-20">
-          <div className="relative overflow-hidden rounded-[28px] border border-brand-400/20 bg-gradient-to-br from-brand-600/25 via-ink-900 to-ink-950 px-6 py-14 text-center shadow-float sm:px-12">
+          <div className="relative overflow-hidden rounded-[28px] border border-coral-400/20 bg-gradient-to-br from-brand-600/25 via-ink-900 to-ink-950 px-6 py-14 text-center shadow-float sm:px-12">
             <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-coral-500/15 blur-3xl" />
             <div className="relative">
-              <p className="font-display text-4xl italic text-white sm:text-5xl">Queues made quiet.</p>
+              <p className="font-display text-4xl italic text-white sm:text-5xl">
+                Queues made <span className="text-coral-400">quiet.</span>
+              </p>
               <p className="mx-auto mt-3 max-w-md text-[13.5px] leading-relaxed text-white/55">
                 Set up a workspace in minutes, print your branch QR, and give every customer a number they can
                 trust.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link to="/register" className={buttonStyles({ variant: "primary", size: "lg" })}>
+                <Link to="/register" className={buttonStyles({ variant: "accent", size: "lg" })}>
                   Start free
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -390,9 +393,17 @@ export default function Landing() {
         </section>
 
         <footer className="border-t border-white/[0.07]">
+          <div className="mx-auto max-w-6xl overflow-hidden px-5 pt-10">
+            <p
+              aria-hidden="true"
+              className="select-none bg-gradient-to-b from-white/[0.10] via-brand-300/[0.12] to-coral-400/[0.16] bg-clip-text text-center font-display text-[19vw] italic leading-[0.85] tracking-tight text-transparent lg:text-[220px]"
+            >
+              SmartFlow
+            </p>
+          </div>
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
             <Logo tone="dark" />
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11.5px] text-white/35">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-white/35">
               <a href="#product" className="hover:text-white/70">Product</a>
               <a href="#surfaces" className="hover:text-white/70">Surfaces</a>
               <a href="#roles" className="hover:text-white/70">For teams</a>
@@ -409,42 +420,43 @@ export default function Landing() {
 function HeroPreview() {
   return (
     <div className="relative mx-auto w-full max-w-[520px] animate-fade-up [animation-delay:120ms]">
-      <div className="absolute -inset-10 rounded-full bg-brand-500/15 blur-3xl" />
+      <div className="absolute -inset-10 rounded-full bg-coral-500/10 blur-3xl" />
+      <div className="absolute -left-16 top-10 h-56 w-56 rounded-full bg-brand-500/20 blur-3xl" />
       <div className="relative rounded-[28px] border border-white/10 bg-white/[0.045] p-2 shadow-float backdrop-blur-sm">
         <div className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-ink-900/95">
           <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500/15 text-[10px] font-bold text-brand-300">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500/15 text-[11.5px] font-bold text-brand-300">
                 M
               </span>
               <div>
-                <p className="text-[11px] font-semibold text-white/85">Meridian Bank</p>
-                <p className="text-[9px] text-white/35">Main branch · Consultation</p>
+                <p className="text-[12px] font-semibold text-white/85">Meridian Bank</p>
+                <p className="text-[11px] text-white/35">Main branch · Consultation</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
               <span className="h-1 w-1 animate-pulse-soft rounded-full bg-emerald-400" /> LIVE
             </span>
           </div>
 
           <div className="grid grid-cols-[1.15fr_0.85fr] gap-3 p-4">
             <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-transparent p-4">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/30">Your ticket</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/30">Your ticket</p>
               <p className="mt-2 text-5xl font-semibold tracking-[-0.04em] tabular">A-042</p>
               <div className="mt-3 flex items-center gap-2">
-                <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[9px] font-semibold text-amber-300 ring-1 ring-amber-400/20">
+                <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/20">
                   Almost your turn
                 </span>
               </div>
               <div className="mt-4 space-y-2">
-                <div className="flex items-center justify-between text-[10px]">
+                <div className="flex items-center justify-between text-[11.5px]">
                   <span className="text-white/35">Position</span>
                   <span className="font-semibold text-white/80">2nd in line</span>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                  <div className="h-full w-[72%] rounded-full bg-gradient-to-r from-brand-500 to-brand-300" />
+                  <div className="h-full w-[72%] rounded-full bg-gradient-to-r from-brand-400 to-coral-400" />
                 </div>
-                <div className="flex items-center justify-between text-[10px]">
+                <div className="flex items-center justify-between text-[11.5px]">
                   <span className="text-white/35">Estimated wait</span>
                   <span className="font-semibold text-white/80">≈ 9 min</span>
                 </div>
@@ -453,26 +465,26 @@ function HeroPreview() {
 
             <div className="space-y-2">
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <p className="text-[9px] uppercase tracking-[0.12em] text-white/30">Now serving</p>
+                <p className="text-[11px] uppercase tracking-[0.12em] text-white/30">Now serving</p>
                 <p className="mt-1 text-xl font-semibold tabular">A-040</p>
-                <p className="text-[9px] text-white/35">Counter 03</p>
+                <p className="text-[11px] text-white/35">Counter 03</p>
               </div>
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <p className="text-[9px] uppercase tracking-[0.12em] text-white/30">Waiting</p>
+                <p className="text-[11px] uppercase tracking-[0.12em] text-white/30">Waiting</p>
                 <p className="mt-1 text-xl font-semibold tabular">12</p>
-                <p className="text-[9px] text-white/35">across 3 services</p>
+                <p className="text-[11px] text-white/35">across 3 services</p>
               </div>
               <div className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
                 <QrCode className="h-8 w-8 text-white/40" />
                 <div className="text-right">
-                  <p className="text-[9px] text-white/30">Scan to join</p>
-                  <p className="text-[9px] font-semibold text-brand-300">smartflow.link</p>
+                  <p className="text-[11px] text-white/30">Scan to join</p>
+                  <p className="text-[11px] font-semibold text-brand-300">smartflow.link</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/[0.07] px-4 py-2.5 text-[9px] text-white/30">
+          <div className="flex items-center justify-between border-t border-white/[0.07] px-4 py-2.5 text-[11px] text-white/30">
             <span>Live updates over WebSocket</span>
             <span className="flex items-center gap-1"><Layers className="h-3 w-3" /> Tenant-isolated</span>
           </div>
@@ -482,14 +494,14 @@ function HeroPreview() {
       <div className="absolute -bottom-6 -left-4 hidden w-52 rotate-[-4deg] rounded-2xl border border-line bg-white p-3.5 shadow-float sm:block">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400">Ticket issued</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Ticket issued</p>
             <p className="mt-0.5 text-lg font-semibold tracking-tight text-ink-900 tabular">A-043</p>
           </div>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <Check className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-1 text-[10px] text-slate-400">Saved to your link · updates live</p>
+        <p className="mt-1 text-[11.5px] text-slate-400">Saved to your link · updates live</p>
       </div>
     </div>
   );

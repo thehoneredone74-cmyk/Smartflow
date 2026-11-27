@@ -167,13 +167,13 @@ export default function Settings() {
                     <Tr key={entry.id}>
                       <Td>
                         <p className="text-[12px] font-medium text-slate-800">{actionLabels[entry.action] ?? entry.action}</p>
-                        <p className="font-mono text-[9.5px] text-slate-400">{entry.action}</p>
+                        <p className="font-mono text-[11px] text-slate-400">{entry.action}</p>
                       </Td>
-                      <Td className="text-[11.5px] text-slate-500">{entry.actor ?? "System"}</Td>
-                      <Td className="text-[11.5px] text-slate-500">{entry.entity_type}</Td>
+                      <Td className="text-[12.5px] text-slate-500">{entry.actor ?? "System"}</Td>
+                      <Td className="text-[12.5px] text-slate-500">{entry.entity_type}</Td>
                       <Td align="right">
-                        <p className="text-[11px] text-slate-500">{formatDateTime(entry.created_at)}</p>
-                        <p className="text-[9.5px] text-slate-400">{timeAgo(entry.created_at)}</p>
+                        <p className="text-[12px] text-slate-500">{formatDateTime(entry.created_at)}</p>
+                        <p className="text-[11px] text-slate-400">{timeAgo(entry.created_at)}</p>
                       </Td>
                     </Tr>
                   ))}
@@ -188,7 +188,7 @@ export default function Settings() {
             )}
           </Card>
 
-          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-[11.5px] leading-relaxed text-muted">
+          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-[12.5px] leading-relaxed text-muted">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
             Sessions use HttpOnly, SameSite cookies with short-lived access tokens. Passwords are hashed with scrypt;
             plaintext credentials are never stored or logged.
@@ -262,7 +262,7 @@ function GeneralForm({ profile, onSaved }: { profile: OrgProfile; onSaved: () =>
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-semibold text-slate-800">{form.name || "Organization name"}</p>
-              <p className="truncate text-[11px] text-slate-400">/q/{org?.slug}</p>
+              <p className="truncate text-[12px] text-slate-400">/q/{org?.slug}</p>
             </div>
             <Badge tone="brand">Public</Badge>
           </div>
@@ -336,7 +336,7 @@ function GeneralForm({ profile, onSaved }: { profile: OrgProfile; onSaved: () =>
             </div>
           </Field>
 
-          {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{error}</p> : null}
+          {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{error}</p> : null}
 
           <div className="flex items-center justify-end gap-2 border-t border-line pt-4">
             <Button variant="secondary" onClick={() => setForm({
@@ -369,8 +369,8 @@ function GeneralForm({ profile, onSaved }: { profile: OrgProfile; onSaved: () =>
               className="flex items-center justify-between rounded-xl border border-line px-3.5 py-3 transition hover:border-brand-300 hover:bg-brand-50/40"
             >
               <div>
-                <p className="text-[11.5px] font-semibold text-slate-800">Customer portal</p>
-                <p className="text-[10.5px] text-slate-400">/q/{org?.slug}</p>
+                <p className="text-[12.5px] font-semibold text-slate-800">Customer portal</p>
+                <p className="text-[12px] text-slate-400">/q/{org?.slug}</p>
               </div>
               <ExternalLink className="h-4 w-4 text-slate-400" />
             </a>
@@ -381,12 +381,12 @@ function GeneralForm({ profile, onSaved }: { profile: OrgProfile; onSaved: () =>
               className="flex items-center justify-between rounded-xl border border-line px-3.5 py-3 transition hover:border-brand-300 hover:bg-brand-50/40"
             >
               <div>
-                <p className="text-[11.5px] font-semibold text-slate-800">Display screen</p>
-                <p className="text-[10.5px] text-slate-400">/display/{org?.slug}</p>
+                <p className="text-[12.5px] font-semibold text-slate-800">Display screen</p>
+                <p className="text-[12px] text-slate-400">/display/{org?.slug}</p>
               </div>
               <ExternalLink className="h-4 w-4 text-slate-400" />
             </a>
-            <p className="text-[10.5px] leading-relaxed text-slate-400">
+            <p className="text-[12px] leading-relaxed text-slate-400">
               Print the customer link as a QR code at reception. The slug is permanent; its identifier is
               tenant-isolated.
             </p>
@@ -396,7 +396,7 @@ function GeneralForm({ profile, onSaved }: { profile: OrgProfile; onSaved: () =>
         <Card>
           <CardHeader title="Session security" />
           <CardBody className="pt-3">
-            <div className="flex items-start gap-2.5 text-[11px] leading-relaxed text-muted">
+            <div className="flex items-start gap-2.5 text-[12px] leading-relaxed text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
               Access tokens last 30 minutes and refresh automatically. Signing out clears both session cookies.
             </div>
@@ -457,7 +457,7 @@ function QueueRulesForm({
               value={form.almost_turn_threshold}
               onChange={(event) => setForm((current) => ({ ...current, almost_turn_threshold: Number(event.target.value) }))}
             />
-            <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
               Customers see “almost your turn” at this many people ahead.
             </p>
           </Field>
@@ -469,7 +469,7 @@ function QueueRulesForm({
               value={form.alert_threshold}
               onChange={(event) => setForm((current) => ({ ...current, alert_threshold: Number(event.target.value) }))}
             />
-            <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
               Admins are notified when the queue reaches this size.
             </p>
           </Field>
@@ -481,7 +481,7 @@ function QueueRulesForm({
               value={form.eta_history_days}
               onChange={(event) => setForm((current) => ({ ...current, eta_history_days: Number(event.target.value) }))}
             />
-            <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
               Completed services inside this window train the ETA estimate.
             </p>
           </Field>
@@ -503,7 +503,7 @@ function QueueRulesForm({
           />
         </div>
 
-        {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{error}</p> : null}
+        {error ? <p className="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{error}</p> : null}
 
         <div className="flex justify-end border-t border-line pt-4">
           <Button onClick={handleSave} disabled={saving}>
@@ -577,7 +577,7 @@ function HoursForm({
                     onChange={(event) => update(weekday, { open_time: event.target.value })}
                     className="h-9 w-28 text-[12px]"
                   />
-                  <span className="text-[11px] text-slate-400">to</span>
+                  <span className="text-[12px] text-slate-400">to</span>
                   <Input
                     type="time"
                     value={day.close_time}
@@ -587,7 +587,7 @@ function HoursForm({
                   />
                 </div>
                 <div className="ml-auto flex items-center gap-2">
-                  <span className={`text-[10.5px] font-semibold ${day.is_closed ? "text-slate-400" : "text-emerald-600"}`}>
+                  <span className={`text-[12px] font-semibold ${day.is_closed ? "text-slate-400" : "text-emerald-600"}`}>
                     {day.is_closed ? "Closed" : "Open"}
                   </span>
                   <Switch
@@ -600,7 +600,7 @@ function HoursForm({
           })}
         </div>
 
-        {error ? <p className="mt-4 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11.5px] font-medium text-rose-700">{error}</p> : null}
+        {error ? <p className="mt-4 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700">{error}</p> : null}
 
         <div className="mt-4 flex justify-end border-t border-line pt-4">
           <Button onClick={handleSave} disabled={saving}>
